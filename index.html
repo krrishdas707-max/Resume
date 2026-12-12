@@ -14,6 +14,10 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit}.noise{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
 .loader{position:fixed;inset:0;background:#050505;z-index:100;display:grid;place-items:center;transition:opacity .9s,visibility .9s}.loader.hide{opacity:0;visibility:hidden}.loader span{font:500 11px "DM Mono";letter-spacing:.2em;color:#888}.loader i{display:block;width:90px;height:1px;background:#333;margin:16px auto;overflow:hidden}.loader i:after{content:"";display:block;width:55%;height:100%;background:var(--accent);animation:load 1.3s ease infinite}@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(190%)}}nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:24px 4vw;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:screen}nav .brand{font-weight:800;letter-spacing:.08em}nav .links{display:flex;gap:28px;font:11px "DM Mono";color:#aaa}nav .links a:hover{color:#fff}
+nav .links .instagram-link{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;margin-left:2px;opacity:.9;transition:opacity .25s,transform .25s}
+nav .links .instagram-link:hover{opacity:1;transform:translateY(-2px);background:transparent}
+nav .links .instagram-link img{display:block;width:24px;height:24px;object-fit:contain}
+@media(max-width:760px){nav .links .instagram-link{width:28px;height:28px;margin-left:0}nav .links .instagram-link img{width:22px;height:22px}}
 
 .hero-video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;z-index:0!important;opacity:.62!important;filter:brightness(.55) contrast(1.08) saturate(.72)!important;pointer-events:none!important;transform:scale(1.01) translateZ(0)!important;}
 .hero-video-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.72) 45%,rgba(0,0,0,.94) 100%)}
@@ -219,6 +223,468 @@ section{min-height:100svh;display:flex;flex-direction:column;justify-content:cen
 @media(max-width:760px){.loader-core{width:84vw}.loader-logo{font-size:22vw}.loader-corner{width:24px;height:24px}.loader-corner.tl,.loader-corner.tr{top:4vh}.loader-corner.bl,.loader-corner.br{bottom:4vh}.loader-topline,.loader-meta{font-size:8px;letter-spacing:.11em}.loader-sub{font-size:8px;letter-spacing:.15em}}
 @media(prefers-reduced-motion:reduce){.loader-core,.loader-logo,.loader-sub b{animation:none!important}}
 </style>
+
+<style id="egyptian-moon-knight-theme">
+/* EGYPTIAN NIGHT — Moon Knight-inspired visual skin.
+   Layout, copy, assets, links and existing interactions are preserved. */
+:root{
+  --bg:#080b10;
+  --fg:#eee9dc;
+  --muted:#a9a18f;
+  --line:rgba(201,177,121,.20);
+  --accent:#c5a66b;
+  --card:#10151c;
+  --white:#eee9dc;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html,body{background:#080b10;color:#eee9dc}
+body{
+  background:
+    radial-gradient(ellipse at 50% -15%,rgba(76,91,111,.22),transparent 48%),
+    linear-gradient(180deg,#080b10 0%,#0b1017 48%,#080b10 100%);
+}
+::selection{background:#c5a66b;color:#080b10}
+.noise{opacity:.075}
+body:before{opacity:.045}
+
+/* Quiet gilded framing and engraved-line details */
+nav{
+  background:linear-gradient(180deg,rgba(7,10,15,.78),rgba(7,10,15,0));
+  border-bottom:1px solid rgba(197,166,107,.10);
+}
+nav .brand{letter-spacing:.16em;color:#e8dfcb}
+nav .links{color:#b8b09f;letter-spacing:.18em}
+nav .links a:hover{color:#d8bd86}
+.eyebrow,.section-no,.project-no,.service-no{
+  color:#b69d6b;
+  letter-spacing:.24em;
+}
+.hero{background:#070a0f}
+.hero-video,.hero-poster{
+  filter:brightness(.30) contrast(1.12) saturate(.48) sepia(.12)!important;
+}
+.hero-video-overlay{
+  background:
+    radial-gradient(ellipse at 50% 40%,rgba(34,45,58,.12),rgba(4,7,12,.78) 78%),
+    linear-gradient(180deg,rgba(4,7,12,.58),rgba(4,7,12,.86))!important;
+}
+.hero-vignette{
+  background:radial-gradient(ellipse at center,transparent 12%,rgba(3,6,11,.74) 100%)!important;
+}
+.hero h1{
+  letter-spacing:-.085em;
+  text-shadow:0 0 42px rgba(197,166,107,.09);
+}
+.hero h1 span:first-child{color:#eee9dc}
+.hero h1 span:last-child{
+  -webkit-text-stroke:1.5px rgba(197,166,107,.88);
+  text-shadow:0 0 30px rgba(197,166,107,.12);
+}
+.hero-copy{color:#c5c0b5!important}
+.scroll{color:#b69d6b!important}
+
+/* Sections: midnight stone, parchment highlights, fine gold rules */
+section{border-top-color:rgba(197,166,107,.18)}
+.media-slide{background-color:#0a0f16}
+.section-shade{
+  background:
+    linear-gradient(180deg,rgba(5,9,15,.84),rgba(7,11,17,.67) 44%,rgba(5,8,13,.93))!important;
+}
+.section-media img,.section-media video{
+  filter:brightness(.24) saturate(.48) contrast(1.12) sepia(.10);
+}
+.media-slide.in-view .section-media img{
+  filter:brightness(.31) saturate(.58) contrast(1.12) sepia(.10);
+}
+.section-title{color:#e9e3d5}
+.statement{color:#eee9dc}
+.statement em{
+  color:#c5a66b;
+  text-shadow:0 0 28px rgba(197,166,107,.16);
+}
+.about-copy{color:#b9b5aa}
+.about-copy strong{color:#eee9dc}
+.about-photo{background:#101722;border:1px solid rgba(197,166,107,.24)}
+.about-photo img{filter:saturate(.72) contrast(1.08) sepia(.08)}
+.about-photo:after{color:#b69d6b;letter-spacing:.2em}
+.about-photo-name{color:#e8dfcb}
+
+/* Project tiles resemble dark carved stone and aged metal */
+.project{
+  background:linear-gradient(145deg,#151c26,#090e15);
+  border-color:rgba(197,166,107,.20);
+}
+.project:hover{
+  border-color:rgba(214,185,125,.68);
+  box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 28px rgba(197,166,107,.06);
+}
+.project-bg{opacity:.52}
+.p1{background:radial-gradient(circle at 70% 25%,#9b8965 0 2%,transparent 3%),linear-gradient(125deg,#111923,#30313a 50%,#090d13)}
+.p2{background:linear-gradient(160deg,#202631,#080c12)}
+.p2:after{color:rgba(197,166,107,.075)}
+.p3{background:radial-gradient(circle at 25% 30%,#8a7959,transparent 18%),linear-gradient(135deg,#1b2430,#070b11)}
+.p4{background:linear-gradient(120deg,#292a2b,#0a0f16 60%)}
+.creation-img img{filter:saturate(.76) contrast(1.08) sepia(.08)}
+.project-info{
+  background:linear-gradient(transparent,rgba(3,7,12,.96));
+}
+.project-no,.project-meta{color:#b7aa8d}
+.project-name{color:#f0eadc}
+.project-tag{
+  border-color:rgba(197,166,107,.42);
+  color:#d0b77f;
+  background:rgba(8,12,18,.38);
+}
+.project.empty{
+  background:rgba(12,18,27,.8);
+  border-color:rgba(197,166,107,.24);
+  color:#9f9275;
+}
+.empty-copy{color:#766d5c}
+.more-creations{border-top-color:rgba(197,166,107,.2);color:#b7aa8d}
+
+/* Services and discipline */
+.services{border-top-color:rgba(197,166,107,.25)}
+.service{
+  border-right-color:rgba(197,166,107,.18);
+  background:linear-gradient(145deg,rgba(30,39,51,.36),rgba(8,12,18,.28));
+}
+.service h3{color:#e9e2d3}
+.service p{color:#aaa79e}
+.service-no{color:#b69d6b}
+.boxing{border-color:rgba(197,166,107,.28)}
+.boxing:before{
+  background:linear-gradient(180deg,rgba(4,8,14,.02) 25%,rgba(4,8,14,.9) 100%);
+}
+.boxing img{filter:grayscale(.25) contrast(1.1) sepia(.12)}
+.boxing-caption .label{color:#c2ad7d;letter-spacing:.26em}
+.boxing-caption .name{color:#eee9dc}
+.outside h2{color:#eee9dc}
+.outside h2 span{-webkit-text-stroke:1px #b69d6b!important}
+.outside p{color:#b8b4aa}
+
+/* Contact: warm gold instead of red */
+.contact h2{color:#eee9dc}
+.contact h2 span{-webkit-text-stroke:1px rgba(197,166,107,.85)}
+.contact-row p{color:#b8b4aa}
+.contact-btn{
+  color:#e8dfcb;
+  border-color:rgba(197,166,107,.55);
+  background:rgba(197,166,107,.035);
+  letter-spacing:.14em;
+}
+.contact-btn:before{background:#c5a66b}
+.contact-btn:hover{color:#080b10;border-color:#c5a66b}
+footer{
+  color:#91866f;
+  border-top-color:rgba(197,166,107,.2);
+  letter-spacing:.16em;
+}
+
+/* Loader becomes a moonlit temple-gate reveal */
+.loader{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(91,105,123,.18),transparent 42%),
+    linear-gradient(145deg,#0c121b,#05080d)!important;
+}
+.loader:before{
+  background:
+    radial-gradient(circle at center,rgba(197,166,107,.09),transparent 38%),
+    linear-gradient(135deg,transparent 0 48%,rgba(197,166,107,.045) 48.2% 48.4%,transparent 48.6% 100%);
+}
+.loader-scan{
+  background:repeating-linear-gradient(to bottom,rgba(220,205,170,.025) 0,rgba(220,205,170,.025) 1px,transparent 1px,transparent 5px);
+}
+.loader-topline,.loader-meta{color:#9b927f;letter-spacing:.2em}
+.loader-logo{
+  color:#eee9dc;
+  text-shadow:0 0 42px rgba(197,166,107,.13);
+  letter-spacing:-.09em;
+}
+.loader-logo span{color:#c5a66b}
+.loader-sub{color:#b7aa8d;letter-spacing:.25em}
+.loader-sub b{
+  background:#c5a66b;
+  box-shadow:0 0 18px rgba(197,166,107,.65);
+}
+.loader-bar{background:#252b32}
+.loader-bar i{
+  background:linear-gradient(90deg,#88714a,#e0c58b);
+  box-shadow:0 0 14px rgba(197,166,107,.42);
+}
+.loader-corner{border-color:#8e7954}
+.loader:after{
+  content:"";
+  position:absolute;
+  width:min(54vw,520px);
+  aspect-ratio:1;
+  border:1px solid rgba(197,166,107,.08);
+  border-radius:50%;
+  box-shadow:0 0 0 22px rgba(197,166,107,.018),0 0 0 58px rgba(197,166,107,.012);
+  pointer-events:none;
+}
+.loader.hide .loader-flash{animation:loaderFlash .55s ease-out}
+@keyframes loaderFlash{0%{opacity:.24;background:#d8c18e}100%{opacity:0}}
+
+/* Cursor and motion glow */
+.cursor-ring{border-color:rgba(197,166,107,.72)}
+.cursor{background:#eee9dc}
+.contact-btn:before{z-index:0}
+.contact-btn{isolation:isolate}
+.contact-btn:hover{color:#080b10}
+::before,::after{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){
+  .loader:after{display:none}
+}
+</style>
+<style>
+
+/* Keep WhatsApp CTA lettering crisp above its animated white fill. */
+.contact-btn:before{background:#fff!important;z-index:0!important}
+.contact-btn>span{position:relative;z-index:1;display:inline-block}
+.contact-btn:hover,
+.contact-btn:focus-visible,
+.contact-btn:active{color:#000!important;border-color:#fff!important}
+.contact-btn:hover>span,
+.contact-btn:focus-visible>span,
+.contact-btn:active>span{color:#000!important}
+
+</style>
+<style>
+
+/* HERO WORDMARK FIX — keep DAS consistent across browsers and embedded webviews. */
+.hero h1.hero-title,
+.hero h1.hero-title span,
+.hero h1.hero-title .solid,
+.hero h1.hero-title .outline{
+  font-family:Manrope, Arial, Helvetica, sans-serif!important;
+  font-style:normal!important;
+  font-weight:800!important;
+  font-stretch:normal!important;
+  font-variant:normal!important;
+  font-kerning:normal!important;
+  font-synthesis:none!important;
+  text-transform:uppercase!important;
+  letter-spacing:-.065em!important;
+}
+.hero h1.hero-title .outline{
+  display:block!important;
+  line-height:.9!important;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.5px rgba(197,166,107,.88)!important;
+  paint-order:stroke fill;
+  transform-origin:left center;
+  backface-visibility:hidden;
+}
+@media(max-width:760px){
+  .hero h1.hero-title,
+  .hero h1.hero-title span{
+    letter-spacing:-.055em!important;
+  }
+}
+
+</style>
+<style>
+@media(max-width:760px){
+  .hero-content{
+    min-height:calc(100svh - 80px)!important;
+    padding-top:14vh!important
+  }
+
+  .hero-bottom{
+    grid-template-columns:1fr!important;
+    gap:24px!important
+  }
+
+  .hero-copy{
+    max-width:90vw!important
+  }
+
+  .scroll{
+    justify-self:start!important
+  }
+}
+</style>
+<style id="absurd-egyptian-montage">
+/* Rapid-cut mythic glyph montage — purely decorative; original loader remains functional. */
+.loader{isolation:isolate}
+.egypt-montage{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  background:#070b11;pointer-events:none;opacity:.88;
+}
+.egypt-cut{
+  position:absolute;inset:-4%;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:2vh;color:#d2b77b;
+  opacity:0;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(177,148,91,.13),transparent 34%),
+    repeating-linear-gradient(0deg,transparent 0 39px,rgba(197,166,107,.045) 40px 41px),
+    repeating-linear-gradient(90deg,transparent 0 39px,rgba(197,166,107,.045) 40px 41px),
+    #080d14;
+  animation:egyptCut 3.2s steps(1,end) infinite;
+}
+.egypt-cut:before,.egypt-cut:after{
+  content:"";position:absolute;inset:8%;border:1px solid rgba(197,166,107,.24);
+  clip-path:polygon(0 0,28% 0,28% 2%,2% 2%,2% 28%,0 28%,0 0,100% 0,100% 28%,98% 28%,98% 2%,72% 2%,72% 0,100% 0,100% 100%,72% 100%,72% 98%,98% 98%,98% 72%,100% 72%,100% 100%,0 100%,0 72%,2% 72%,2% 98%,28% 98%,28% 100%);
+}
+.egypt-cut:after{inset:13%;border-color:rgba(197,166,107,.11);transform:rotate(2deg)}
+.egypt-cut svg{
+  width:min(46vw,420px);height:min(42vh,340px);overflow:visible;
+  filter:drop-shadow(0 0 18px rgba(197,166,107,.25));
+  animation:glyphPulse .8s ease-in-out infinite alternate;
+}
+.cut-index,.cut-caption{
+  position:absolute;font:10px "DM Mono",monospace;letter-spacing:.32em;
+  color:rgba(220,199,153,.72);text-transform:uppercase;
+}
+.cut-index{top:12%;left:12%}
+.cut-caption{bottom:12%;right:12%;text-align:right}
+.cut-scarab svg{transform:rotate(-8deg) scale(1.12)}
+.cut-ankh svg{height:min(45vh,380px)}
+.cut-serpent svg{transform:scale(1.18) rotate(4deg)}
+.cut-sun svg{transform:rotate(18deg)}
+.cut-throne svg{width:min(48vw,460px)}
+.cut-moon svg{transform:rotate(-14deg)}
+.glyph-stack{
+  display:flex;gap:clamp(10px,3vw,36px);align-items:center;
+  font-family:serif;font-size:clamp(50px,12vw,150px);
+  color:#d8bd83;text-shadow:0 0 26px rgba(197,166,107,.3);
+  animation:glyphJolt .42s steps(2,end) infinite;
+}
+.glyph-stack b:nth-child(2){transform:translateY(22px) rotate(12deg)}
+.glyph-stack b:nth-child(3){transform:translateY(-18px) rotate(-9deg)}
+.glyph-stack b:nth-child(4){transform:translateY(14px) scale(1.2)}
+/* Eight hard-cut frames, then repeat. */
+.cut-eye{animation-delay:0s}
+.cut-scarab{animation-delay:.4s}
+.cut-ankh{animation-delay:.8s}
+.cut-serpent{animation-delay:1.2s}
+.cut-sun{animation-delay:1.6s}
+.cut-throne{animation-delay:2s}
+.cut-moon{animation-delay:2.4s}
+.cut-glyph{animation-delay:2.8s}
+@keyframes egyptCut{
+  0%,12.49%{opacity:1;transform:scale(1.04) translateX(-.5%)}
+  12.5%,100%{opacity:0;transform:scale(1.12) translateX(1%)}
+}
+@keyframes glyphPulse{from{filter:drop-shadow(0 0 8px rgba(197,166,107,.12))}to{filter:drop-shadow(0 0 28px rgba(197,166,107,.48))}}
+@keyframes glyphJolt{0%{transform:translateX(-5px) skewX(-3deg)}50%{transform:translateX(5px) skewX(3deg)}100%{transform:translateX(0)}}
+.montage-flash{
+  position:absolute;inset:0;background:#e9d6a7;opacity:0;
+  animation:montageFlash 3.2s steps(1,end) infinite;
+}
+@keyframes montageFlash{
+  0%,11.8%,25%,36.8%,50%,61.8%,75%,86.8%{opacity:0}
+  12%,12.8%,37%,37.8%,62%,62.8%,87%,87.8%{opacity:.18}
+  12.9%,37.9%,62.9%,87.9%,100%{opacity:0}
+}
+/* Keep the title readable above the frenetic symbol sequence. */
+.loader-core{z-index:3}
+.loader-scan{z-index:2}
+.loader:before{z-index:1}
+.loader-corner{z-index:4}
+.loader-flash{z-index:5}
+@media(max-width:760px){
+  .cut-index,.cut-caption{font-size:8px;letter-spacing:.2em}
+  .egypt-cut svg{width:68vw;height:34vh}
+  .glyph-stack{font-size:16vw;gap:2vw}
+}
+@media(prefers-reduced-motion:reduce){
+  .egypt-cut,.montage-flash,.glyph-stack,.egypt-cut svg{animation:none!important}
+  .cut-eye{opacity:.18}
+}
+</style>
+
+<style id="layout-frame-repair">
+/* Stable slide-like sections and correctly layered media blocks. */
+html{scroll-padding-top:84px}
+body{width:100%;min-width:320px;overflow-x:clip}
+main{display:block;width:100%;overflow:clip}
+.media-slide{position:relative!important;isolation:isolate!important;overflow:hidden!important;width:100%;min-width:0;transform:none!important}
+section.media-slide{min-height:100svh;height:auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4vw,58px);padding:clamp(76px,10vw,140px) 7vw;border-top:1px solid rgba(197,166,107,.18)}
+.section-media{position:absolute!important;inset:0!important;z-index:-2!important;pointer-events:none!important;overflow:hidden!important}
+.section-media img,.section-media video{display:block;width:100%;height:100%;object-fit:cover}
+.section-shade{position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important}
+.media-slide>*:not(.section-media):not(.section-shade){position:relative;z-index:1;min-width:0}
+.section-head{gap:18px;flex-wrap:wrap;margin:0 0 clamp(24px,3vw,44px)}
+.about-grid,.outside,.work-grid,.services{width:100%;min-width:0}
+.work-grid{align-items:stretch}
+.creations-grid .project{min-width:0;min-height:clamp(360px,48vw,600px)}
+.creation-img{z-index:0}
+.creation-img img{display:block;width:100%;height:100%;object-fit:cover}
+.project-info{z-index:2}
+.service{min-width:0}
+.contact{gap:clamp(36px,8vw,100px)}
+.contact>div,.contact-row{position:relative;z-index:1}
+section.in-view{transform:none!important}
+@media(max-width:760px){
+ section.media-slide{padding:88px 6vw 72px;gap:34px;min-height:100svh}
+ .section-head{align-items:flex-start;margin-bottom:20px}
+ .section-title{max-width:100%;font-size:clamp(34px,9vw,58px)}
+ .about-grid{grid-template-columns:1fr;gap:38px}
+ .work-grid{display:grid;grid-template-columns:1fr;gap:14px}
+ .creations-grid .project{grid-column:auto!important;min-height:430px;margin:0}
+ .services{grid-template-columns:1fr}
+ .service{border-right:0;border-bottom:1px solid rgba(197,166,107,.18);padding:32px 22px;min-height:0}
+ .service h3{margin:34px 0 12px}
+ .outside{grid-template-columns:1fr;gap:34px}
+ .boxing{min-height:430px;height:72vw;max-height:560px}
+ .contact-row{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.media-slide,.section-media,.section-media img{transform:none!important}}
+</style>
+
+
+<style id="hero-first-slide-size-fix">
+/* First slide: give the wordmark more room and keep the full DAS visible. */
+header.hero.media-slide{
+  min-height:110svh!important;
+  height:auto!important;
+  padding:clamp(96px,14vh,150px) 7vw clamp(42px,6vh,76px)!important;
+  overflow:hidden!important;
+}
+header.hero .hero-content{
+  width:100%!important;
+  max-width:none!important;
+  min-height:calc(110svh - 190px)!important;
+  padding:0!important;
+  justify-content:space-between!important;
+}
+header.hero h1.hero-title{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:clamp(42px,7vh,88px) 0 clamp(38px,6vh,70px)!important;
+  font-size:clamp(88px,21vw,300px)!important;
+  line-height:.92!important;
+  letter-spacing:-.065em!important;
+  overflow:visible!important;
+}
+header.hero h1.hero-title span{
+  width:max-content!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+  line-height:.92!important;
+  letter-spacing:-.065em!important;
+}
+header.hero .hero-bottom{width:100%!important;}
+@media(max-width:760px){
+  header.hero.media-slide{min-height:108svh!important;padding:104px 6vw 38px!important;}
+  header.hero .hero-content{min-height:calc(108svh - 142px)!important;}
+  header.hero h1.hero-title{
+    font-size:min(24vw,17vh)!important;
+    line-height:.96!important;
+    letter-spacing:-.055em!important;
+    margin:clamp(38px,7vh,64px) 0 38px!important;
+  }
+  header.hero h1.hero-title span{letter-spacing:-.055em!important;}
+  header.hero .hero-bottom{gap:18px!important;}
+}
+@media(max-width:360px){
+  header.hero h1.hero-title{font-size:22vw!important;}
+}
+</style>
+
 </head>
 
 <body>
@@ -272,6 +738,9 @@ section{min-height:100svh;display:flex;flex-direction:column;justify-content:cen
     <a href="#work">WORK</a>
     <a href="#about">ABOUT</a>
     <a href="#contact">CONTACT</a>
+    <a class="instagram-link" href="https://www.instagram.com/ravik._.z/" target="_blank" rel="noopener noreferrer" aria-label="Visit Utsav on Instagram" title="Instagram">
+      <img src="inst.png" alt="Instagram">
+    </a>
   </div>
 </nav>
 
@@ -599,378 +1068,4 @@ for(const el of document.querySelectorAll('.magnetic')){
 </script>
 
 </body>
-
-<style id="egyptian-moon-knight-theme">
-/* EGYPTIAN NIGHT — Moon Knight-inspired visual skin.
-   Layout, copy, assets, links and existing interactions are preserved. */
-:root{
-  --bg:#080b10;
-  --fg:#eee9dc;
-  --muted:#a9a18f;
-  --line:rgba(201,177,121,.20);
-  --accent:#c5a66b;
-  --card:#10151c;
-  --white:#eee9dc;
-  --ease:cubic-bezier(.16,1,.3,1);
-}
-html,body{background:#080b10;color:#eee9dc}
-body{
-  background:
-    radial-gradient(ellipse at 50% -15%,rgba(76,91,111,.22),transparent 48%),
-    linear-gradient(180deg,#080b10 0%,#0b1017 48%,#080b10 100%);
-}
-::selection{background:#c5a66b;color:#080b10}
-.noise{opacity:.075}
-body:before{opacity:.045}
-
-/* Quiet gilded framing and engraved-line details */
-nav{
-  background:linear-gradient(180deg,rgba(7,10,15,.78),rgba(7,10,15,0));
-  border-bottom:1px solid rgba(197,166,107,.10);
-}
-nav .brand{letter-spacing:.16em;color:#e8dfcb}
-nav .links{color:#b8b09f;letter-spacing:.18em}
-nav .links a:hover{color:#d8bd86}
-.eyebrow,.section-no,.project-no,.service-no{
-  color:#b69d6b;
-  letter-spacing:.24em;
-}
-.hero{background:#070a0f}
-.hero-video,.hero-poster{
-  filter:brightness(.30) contrast(1.12) saturate(.48) sepia(.12)!important;
-}
-.hero-video-overlay{
-  background:
-    radial-gradient(ellipse at 50% 40%,rgba(34,45,58,.12),rgba(4,7,12,.78) 78%),
-    linear-gradient(180deg,rgba(4,7,12,.58),rgba(4,7,12,.86))!important;
-}
-.hero-vignette{
-  background:radial-gradient(ellipse at center,transparent 12%,rgba(3,6,11,.74) 100%)!important;
-}
-.hero h1{
-  letter-spacing:-.085em;
-  text-shadow:0 0 42px rgba(197,166,107,.09);
-}
-.hero h1 span:first-child{color:#eee9dc}
-.hero h1 span:last-child{
-  -webkit-text-stroke:1.5px rgba(197,166,107,.88);
-  text-shadow:0 0 30px rgba(197,166,107,.12);
-}
-.hero-copy{color:#c5c0b5!important}
-.scroll{color:#b69d6b!important}
-
-/* Sections: midnight stone, parchment highlights, fine gold rules */
-section{border-top-color:rgba(197,166,107,.18)}
-.media-slide{background-color:#0a0f16}
-.section-shade{
-  background:
-    linear-gradient(180deg,rgba(5,9,15,.84),rgba(7,11,17,.67) 44%,rgba(5,8,13,.93))!important;
-}
-.section-media img,.section-media video{
-  filter:brightness(.24) saturate(.48) contrast(1.12) sepia(.10);
-}
-.media-slide.in-view .section-media img{
-  filter:brightness(.31) saturate(.58) contrast(1.12) sepia(.10);
-}
-.section-title{color:#e9e3d5}
-.statement{color:#eee9dc}
-.statement em{
-  color:#c5a66b;
-  text-shadow:0 0 28px rgba(197,166,107,.16);
-}
-.about-copy{color:#b9b5aa}
-.about-copy strong{color:#eee9dc}
-.about-photo{background:#101722;border:1px solid rgba(197,166,107,.24)}
-.about-photo img{filter:saturate(.72) contrast(1.08) sepia(.08)}
-.about-photo:after{color:#b69d6b;letter-spacing:.2em}
-.about-photo-name{color:#e8dfcb}
-
-/* Project tiles resemble dark carved stone and aged metal */
-.project{
-  background:linear-gradient(145deg,#151c26,#090e15);
-  border-color:rgba(197,166,107,.20);
-}
-.project:hover{
-  border-color:rgba(214,185,125,.68);
-  box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 28px rgba(197,166,107,.06);
-}
-.project-bg{opacity:.52}
-.p1{background:radial-gradient(circle at 70% 25%,#9b8965 0 2%,transparent 3%),linear-gradient(125deg,#111923,#30313a 50%,#090d13)}
-.p2{background:linear-gradient(160deg,#202631,#080c12)}
-.p2:after{color:rgba(197,166,107,.075)}
-.p3{background:radial-gradient(circle at 25% 30%,#8a7959,transparent 18%),linear-gradient(135deg,#1b2430,#070b11)}
-.p4{background:linear-gradient(120deg,#292a2b,#0a0f16 60%)}
-.creation-img img{filter:saturate(.76) contrast(1.08) sepia(.08)}
-.project-info{
-  background:linear-gradient(transparent,rgba(3,7,12,.96));
-}
-.project-no,.project-meta{color:#b7aa8d}
-.project-name{color:#f0eadc}
-.project-tag{
-  border-color:rgba(197,166,107,.42);
-  color:#d0b77f;
-  background:rgba(8,12,18,.38);
-}
-.project.empty{
-  background:rgba(12,18,27,.8);
-  border-color:rgba(197,166,107,.24);
-  color:#9f9275;
-}
-.empty-copy{color:#766d5c}
-.more-creations{border-top-color:rgba(197,166,107,.2);color:#b7aa8d}
-
-/* Services and discipline */
-.services{border-top-color:rgba(197,166,107,.25)}
-.service{
-  border-right-color:rgba(197,166,107,.18);
-  background:linear-gradient(145deg,rgba(30,39,51,.36),rgba(8,12,18,.28));
-}
-.service h3{color:#e9e2d3}
-.service p{color:#aaa79e}
-.service-no{color:#b69d6b}
-.boxing{border-color:rgba(197,166,107,.28)}
-.boxing:before{
-  background:linear-gradient(180deg,rgba(4,8,14,.02) 25%,rgba(4,8,14,.9) 100%);
-}
-.boxing img{filter:grayscale(.25) contrast(1.1) sepia(.12)}
-.boxing-caption .label{color:#c2ad7d;letter-spacing:.26em}
-.boxing-caption .name{color:#eee9dc}
-.outside h2{color:#eee9dc}
-.outside h2 span{-webkit-text-stroke:1px #b69d6b!important}
-.outside p{color:#b8b4aa}
-
-/* Contact: warm gold instead of red */
-.contact h2{color:#eee9dc}
-.contact h2 span{-webkit-text-stroke:1px rgba(197,166,107,.85)}
-.contact-row p{color:#b8b4aa}
-.contact-btn{
-  color:#e8dfcb;
-  border-color:rgba(197,166,107,.55);
-  background:rgba(197,166,107,.035);
-  letter-spacing:.14em;
-}
-.contact-btn:before{background:#c5a66b}
-.contact-btn:hover{color:#080b10;border-color:#c5a66b}
-footer{
-  color:#91866f;
-  border-top-color:rgba(197,166,107,.2);
-  letter-spacing:.16em;
-}
-
-/* Loader becomes a moonlit temple-gate reveal */
-.loader{
-  background:
-    radial-gradient(ellipse at 50% 42%,rgba(91,105,123,.18),transparent 42%),
-    linear-gradient(145deg,#0c121b,#05080d)!important;
-}
-.loader:before{
-  background:
-    radial-gradient(circle at center,rgba(197,166,107,.09),transparent 38%),
-    linear-gradient(135deg,transparent 0 48%,rgba(197,166,107,.045) 48.2% 48.4%,transparent 48.6% 100%);
-}
-.loader-scan{
-  background:repeating-linear-gradient(to bottom,rgba(220,205,170,.025) 0,rgba(220,205,170,.025) 1px,transparent 1px,transparent 5px);
-}
-.loader-topline,.loader-meta{color:#9b927f;letter-spacing:.2em}
-.loader-logo{
-  color:#eee9dc;
-  text-shadow:0 0 42px rgba(197,166,107,.13);
-  letter-spacing:-.09em;
-}
-.loader-logo span{color:#c5a66b}
-.loader-sub{color:#b7aa8d;letter-spacing:.25em}
-.loader-sub b{
-  background:#c5a66b;
-  box-shadow:0 0 18px rgba(197,166,107,.65);
-}
-.loader-bar{background:#252b32}
-.loader-bar i{
-  background:linear-gradient(90deg,#88714a,#e0c58b);
-  box-shadow:0 0 14px rgba(197,166,107,.42);
-}
-.loader-corner{border-color:#8e7954}
-.loader:after{
-  content:"";
-  position:absolute;
-  width:min(54vw,520px);
-  aspect-ratio:1;
-  border:1px solid rgba(197,166,107,.08);
-  border-radius:50%;
-  box-shadow:0 0 0 22px rgba(197,166,107,.018),0 0 0 58px rgba(197,166,107,.012);
-  pointer-events:none;
-}
-.loader.hide .loader-flash{animation:loaderFlash .55s ease-out}
-@keyframes loaderFlash{0%{opacity:.24;background:#d8c18e}100%{opacity:0}}
-
-/* Cursor and motion glow */
-.cursor-ring{border-color:rgba(197,166,107,.72)}
-.cursor{background:#eee9dc}
-.contact-btn:before{z-index:0}
-.contact-btn{isolation:isolate}
-.contact-btn:hover{color:#080b10}
-::before,::after{scroll-behavior:auto}
-@media(prefers-reduced-motion:reduce){
-  .loader:after{display:none}
-}
-</style>
-
-<style>
-
-/* Keep WhatsApp CTA lettering crisp above its animated white fill. */
-.contact-btn:before{background:#fff!important;z-index:0!important}
-.contact-btn>span{position:relative;z-index:1;display:inline-block}
-.contact-btn:hover,
-.contact-btn:focus-visible,
-.contact-btn:active{color:#000!important;border-color:#fff!important}
-.contact-btn:hover>span,
-.contact-btn:focus-visible>span,
-.contact-btn:active>span{color:#000!important}
-
-</style>
-<style>
-
-/* HERO WORDMARK FIX — keep DAS consistent across browsers and embedded webviews. */
-.hero h1.hero-title,
-.hero h1.hero-title span,
-.hero h1.hero-title .solid,
-.hero h1.hero-title .outline{
-  font-family:Manrope, Arial, Helvetica, sans-serif!important;
-  font-style:normal!important;
-  font-weight:800!important;
-  font-stretch:normal!important;
-  font-variant:normal!important;
-  font-kerning:normal!important;
-  font-synthesis:none!important;
-  text-transform:uppercase!important;
-  letter-spacing:-.065em!important;
-}
-.hero h1.hero-title .outline{
-  display:block!important;
-  line-height:.9!important;
-  -webkit-text-fill-color:transparent;
-  -webkit-text-stroke:1.5px rgba(197,166,107,.88)!important;
-  paint-order:stroke fill;
-  transform-origin:left center;
-  backface-visibility:hidden;
-}
-@media(max-width:760px){
-  .hero h1.hero-title,
-  .hero h1.hero-title span{
-    letter-spacing:-.055em!important;
-  }
-}
-
-</style>
 </html>
-
-<style>
-@media(max-width:760px){
-  .hero-content{
-    min-height:calc(100svh - 80px)!important;
-    padding-top:14vh!important
-  }
-
-  .hero-bottom{
-    grid-template-columns:1fr!important;
-    gap:24px!important
-  }
-
-  .hero-copy{
-    max-width:90vw!important
-  }
-
-  .scroll{
-    justify-self:start!important
-  }
-}
-</style>
-
-<style id="absurd-egyptian-montage">
-/* Rapid-cut mythic glyph montage — purely decorative; original loader remains functional. */
-.loader{isolation:isolate}
-.egypt-montage{
-  position:absolute;inset:0;z-index:0;overflow:hidden;
-  background:#070b11;pointer-events:none;opacity:.88;
-}
-.egypt-cut{
-  position:absolute;inset:-4%;display:flex;align-items:center;justify-content:center;
-  flex-direction:column;gap:2vh;color:#d2b77b;
-  opacity:0;overflow:hidden;
-  background:
-    radial-gradient(circle at 50% 50%,rgba(177,148,91,.13),transparent 34%),
-    repeating-linear-gradient(0deg,transparent 0 39px,rgba(197,166,107,.045) 40px 41px),
-    repeating-linear-gradient(90deg,transparent 0 39px,rgba(197,166,107,.045) 40px 41px),
-    #080d14;
-  animation:egyptCut 3.2s steps(1,end) infinite;
-}
-.egypt-cut:before,.egypt-cut:after{
-  content:"";position:absolute;inset:8%;border:1px solid rgba(197,166,107,.24);
-  clip-path:polygon(0 0,28% 0,28% 2%,2% 2%,2% 28%,0 28%,0 0,100% 0,100% 28%,98% 28%,98% 2%,72% 2%,72% 0,100% 0,100% 100%,72% 100%,72% 98%,98% 98%,98% 72%,100% 72%,100% 100%,0 100%,0 72%,2% 72%,2% 98%,28% 98%,28% 100%);
-}
-.egypt-cut:after{inset:13%;border-color:rgba(197,166,107,.11);transform:rotate(2deg)}
-.egypt-cut svg{
-  width:min(46vw,420px);height:min(42vh,340px);overflow:visible;
-  filter:drop-shadow(0 0 18px rgba(197,166,107,.25));
-  animation:glyphPulse .8s ease-in-out infinite alternate;
-}
-.cut-index,.cut-caption{
-  position:absolute;font:10px "DM Mono",monospace;letter-spacing:.32em;
-  color:rgba(220,199,153,.72);text-transform:uppercase;
-}
-.cut-index{top:12%;left:12%}
-.cut-caption{bottom:12%;right:12%;text-align:right}
-.cut-scarab svg{transform:rotate(-8deg) scale(1.12)}
-.cut-ankh svg{height:min(45vh,380px)}
-.cut-serpent svg{transform:scale(1.18) rotate(4deg)}
-.cut-sun svg{transform:rotate(18deg)}
-.cut-throne svg{width:min(48vw,460px)}
-.cut-moon svg{transform:rotate(-14deg)}
-.glyph-stack{
-  display:flex;gap:clamp(10px,3vw,36px);align-items:center;
-  font-family:serif;font-size:clamp(50px,12vw,150px);
-  color:#d8bd83;text-shadow:0 0 26px rgba(197,166,107,.3);
-  animation:glyphJolt .42s steps(2,end) infinite;
-}
-.glyph-stack b:nth-child(2){transform:translateY(22px) rotate(12deg)}
-.glyph-stack b:nth-child(3){transform:translateY(-18px) rotate(-9deg)}
-.glyph-stack b:nth-child(4){transform:translateY(14px) scale(1.2)}
-/* Eight hard-cut frames, then repeat. */
-.cut-eye{animation-delay:0s}
-.cut-scarab{animation-delay:.4s}
-.cut-ankh{animation-delay:.8s}
-.cut-serpent{animation-delay:1.2s}
-.cut-sun{animation-delay:1.6s}
-.cut-throne{animation-delay:2s}
-.cut-moon{animation-delay:2.4s}
-.cut-glyph{animation-delay:2.8s}
-@keyframes egyptCut{
-  0%,12.49%{opacity:1;transform:scale(1.04) translateX(-.5%)}
-  12.5%,100%{opacity:0;transform:scale(1.12) translateX(1%)}
-}
-@keyframes glyphPulse{from{filter:drop-shadow(0 0 8px rgba(197,166,107,.12))}to{filter:drop-shadow(0 0 28px rgba(197,166,107,.48))}}
-@keyframes glyphJolt{0%{transform:translateX(-5px) skewX(-3deg)}50%{transform:translateX(5px) skewX(3deg)}100%{transform:translateX(0)}}
-.montage-flash{
-  position:absolute;inset:0;background:#e9d6a7;opacity:0;
-  animation:montageFlash 3.2s steps(1,end) infinite;
-}
-@keyframes montageFlash{
-  0%,11.8%,25%,36.8%,50%,61.8%,75%,86.8%{opacity:0}
-  12%,12.8%,37%,37.8%,62%,62.8%,87%,87.8%{opacity:.18}
-  12.9%,37.9%,62.9%,87.9%,100%{opacity:0}
-}
-/* Keep the title readable above the frenetic symbol sequence. */
-.loader-core{z-index:3}
-.loader-scan{z-index:2}
-.loader:before{z-index:1}
-.loader-corner{z-index:4}
-.loader-flash{z-index:5}
-@media(max-width:760px){
-  .cut-index,.cut-caption{font-size:8px;letter-spacing:.2em}
-  .egypt-cut svg{width:68vw;height:34vh}
-  .glyph-stack{font-size:16vw;gap:2vw}
-}
-@media(prefers-reduced-motion:reduce){
-  .egypt-cut,.montage-flash,.glyph-stack,.egypt-cut svg{animation:none!important}
-  .cut-eye{opacity:.18}
-}
-</style>
