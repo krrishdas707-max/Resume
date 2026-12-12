@@ -165,6 +165,25 @@ html,body{background:#080808}
   .egypt-montage .rapid-count,.egypt-montage .rapid-label{font-size:8px;letter-spacing:.2em}
 }
 
+
+/* Instagram navigation alignment fix */
+nav .links{align-items:center;}
+nav .links > a{display:inline-flex;align-items:center;justify-content:center;line-height:1;}
+nav .links > a.instagram-link{flex:0 0 32px;width:32px;height:32px;padding:0;margin:0 0 0 0;align-self:center;vertical-align:middle;position:relative;top:0;}
+nav .links > a.instagram-link img{width:21px;height:21px;max-width:100%;max-height:100%;display:block;object-fit:contain;margin:0;}
+@media(max-width:760px){
+  nav{align-items:center;}
+  nav .links{align-items:center;gap:clamp(12px,3vw,22px);}
+  nav .links > a.instagram-link{flex-basis:30px;width:30px;height:30px;}
+  nav .links > a.instagram-link img{width:20px;height:20px;}
+}
+
+/* Portfolio archive action */
+.portfolio-see-all-wrap{display:flex;justify-content:center;margin:34px 0 8px}
+.portfolio-see-all{display:inline-flex;align-items:center;justify-content:center;gap:28px;min-width:180px;padding:16px 22px;border:1px solid #777;color:#f2f2f2;background:rgba(8,8,8,.72);font:11px "DM Mono",monospace;letter-spacing:.18em;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.portfolio-see-all span{font-size:16px;line-height:1}
+.portfolio-see-all:hover{background:#f2f2f2;color:#080808;border-color:#f2f2f2;transform:translateY(-3px)}
+@media(max-width:760px){.portfolio-see-all-wrap{margin:26px 0 4px}.portfolio-see-all{width:min(100%,260px);padding:15px 20px}}
 </style>
 
 <style>
@@ -815,12 +834,12 @@ header.hero .hero-bottom{width:100%!important;}
 
   <div class="section-head">
     <h2 class="section-title">02 / MY CREATIONS</h2>
-    <span class="section-no">04 / 12 SHOWN</span>
+    <span class="section-no">4 SHOWN</span>
   </div>
 
   <div class="work-grid creations-grid">
 
-    <a class="project creation-image reveal" href="#" aria-label="Tanjiro artwork">
+    <a class="project creation-image reveal" href="https://drive.google.com/drive/folders/15lnMZ2LND2qmEtGai56gleiFEyY6kST4?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Tanjiro artwork in Google Drive">
       <div class="creation-img">
         <img src="IMG-20251020-WA0013.jpg" alt="Tanjiro poster design">
       </div>
@@ -831,7 +850,7 @@ header.hero .hero-bottom{width:100%!important;}
       </div>
     </a>
 
-    <a class="project creation-image reveal" href="#" aria-label="Ferrari 488 GTB artwork">
+    <a class="project creation-image reveal" href="https://drive.google.com/drive/folders/15lnMZ2LND2qmEtGai56gleiFEyY6kST4?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Ferrari 488 GTB artwork in Google Drive">
       <div class="creation-img">
         <img src="WA_1770989992816.jpeg" alt="Ferrari 488 GTB poster design">
       </div>
@@ -842,7 +861,7 @@ header.hero .hero-bottom{width:100%!important;}
       </div>
     </a>
 
-    <a class="project creation-image reveal" href="#" aria-label="Rockstar artwork">
+    <a class="project creation-image reveal" href="https://drive.google.com/drive/folders/15lnMZ2LND2qmEtGai56gleiFEyY6kST4?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Rockstar artwork in Google Drive">
       <div class="creation-img">
         <img src="IMG-20260131-WA0012.jpg" alt="Rockstar music poster design">
       </div>
@@ -853,7 +872,7 @@ header.hero .hero-bottom{width:100%!important;}
       </div>
     </a>
 
-    <a class="project creation-image reveal" href="#" aria-label="Flixosol recruitment artwork">
+    <a class="project creation-image reveal" href="https://drive.google.com/drive/folders/15lnMZ2LND2qmEtGai56gleiFEyY6kST4?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Flixosol recruitment artwork in Google Drive">
       <div class="creation-img">
         <img src="floxosol flyer.jpg" alt="Flixosol recruitment flyer">
       </div>
@@ -864,6 +883,10 @@ header.hero .hero-bottom{width:100%!important;}
       </div>
     </a>
 
+  </div>
+
+  <div class="portfolio-see-all-wrap reveal">
+    <a class="portfolio-see-all" href="https://drive.google.com/drive/folders/15lnMZ2LND2qmEtGai56gleiFEyY6kST4?usp=drive_link" target="_blank" rel="noopener noreferrer">SEE ALL <span aria-hidden="true">↗</span></a>
   </div>
 
   <div class="more-creations reveal">
