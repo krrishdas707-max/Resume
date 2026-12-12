@@ -710,6 +710,101 @@ nav .brand{display:inline-flex;align-items:center;justify-content:center;width:4
 nav .brand .brand-emblem{display:block;width:100%;height:100%;max-width:48px;max-height:48px;object-fit:contain;object-position:center;filter:drop-shadow(0 1px 5px rgba(218,205,174,.18));}
 @media(max-width:760px){nav .brand{width:40px;height:40px;flex-basis:40px;}nav .brand .brand-emblem{max-width:40px;max-height:40px;}}
 </style>
+
+<style id="das-golden-glow-fix">
+/* Golden metallic fill and soft luminous glow for the DAS wordmark. */
+header.hero h1.hero-title .outline{
+  color:#e9bd62!important;
+  -webkit-text-fill-color:transparent!important;
+  background:linear-gradient(180deg,#fff2c2 0%,#f4d27d 20%,#c58a2e 52%,#ffe7a0 72%,#a96b1e 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-stroke:1px rgba(255,218,133,.82)!important;
+  text-shadow:0 0 8px rgba(255,196,82,.52),0 0 22px rgba(226,163,54,.38),0 0 48px rgba(196,133,35,.22)!important;
+  filter:drop-shadow(0 0 10px rgba(235,177,69,.28));
+}
+@media(max-width:760px){
+  header.hero h1.hero-title .outline{
+    text-shadow:0 0 7px rgba(255,196,82,.48),0 0 18px rgba(226,163,54,.32)!important;
+  }
+}
+</style>
+
+
+<style id="hero-wordmark-persistent-glow">
+/* Persistent wordmark lighting: unaffected by the custom cursor or hover state. */
+header.hero h1.hero-title{position:relative;isolation:isolate;}
+header.hero h1.hero-title .solid,
+header.hero h1.hero-title .outline{
+  position:relative;z-index:2;
+  transition:none!important;
+  animation:titleIn 1.25s var(--ease) forwards!important;
+  will-change:transform,opacity;
+}
+header.hero h1.hero-title .solid{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 0 7px rgba(255,255,255,.88),0 0 18px rgba(255,255,255,.58),0 0 42px rgba(255,255,255,.30)!important;
+  filter:drop-shadow(0 0 12px rgba(255,255,255,.32))!important;
+}
+header.hero h1.hero-title .outline{
+  color:#f4cf7d!important;
+  -webkit-text-fill-color:transparent!important;
+  background:linear-gradient(180deg,#fff7d8 0%,#f5d98d 18%,#d6a447 48%,#ffe9a7 68%,#b87925 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-stroke:1.15px rgba(255,224,157,.92)!important;
+  text-shadow:0 0 9px rgba(255,205,105,.72),0 0 24px rgba(236,177,69,.52),0 0 52px rgba(207,143,42,.34)!important;
+  filter:drop-shadow(0 0 13px rgba(242,187,83,.46))!important;
+}
+header.hero h1.hero-title .solid:hover,
+header.hero h1.hero-title .outline:hover{
+  text-shadow:inherit!important;filter:inherit!important;
+}
+.cursor,.cursor-ring{mix-blend-mode:normal!important;}
+@media(max-width:760px){
+ header.hero h1.hero-title .solid{ text-shadow:0 0 6px rgba(255,255,255,.82),0 0 16px rgba(255,255,255,.46),0 0 30px rgba(255,255,255,.25)!important;}
+ header.hero h1.hero-title .outline{ text-shadow:0 0 7px rgba(255,205,105,.68),0 0 18px rgba(236,177,69,.46),0 0 34px rgba(207,143,42,.28)!important;}
+}
+</style>
+
+
+<style id="editorial-wordmark-inset-finish">
+/* Clean editorial wordmark: dimensional inner shading, no glow. */
+header.hero h1.hero-title .solid,
+header.hero h1.hero-title .outline{
+  position:relative!important;
+  filter:none!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.32), 0 -1px 0 rgba(255,255,255,.16)!important;
+  transition:none!important;
+}
+header.hero h1.hero-title .solid{
+  color:#f2f2ef!important;
+  -webkit-text-fill-color:#f2f2ef!important;
+  -webkit-text-stroke:0!important;
+  background:linear-gradient(180deg,#ffffff 0%,#eeeeea 43%,#c9c9c4 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.38),0 -1px 0 rgba(255,255,255,.24)!important;
+}
+header.hero h1.hero-title .outline{
+  color:#d7b66f!important;
+  -webkit-text-fill-color:transparent!important;
+  background:linear-gradient(180deg,#f5e4b8 0%,#d8b66f 46%,#98713a 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-stroke:.7px rgba(108,78,34,.58)!important;
+  text-shadow:0 1px 0 rgba(42,29,12,.48),0 -1px 0 rgba(255,239,197,.32)!important;
+}
+header.hero h1.hero-title .solid:hover,
+header.hero h1.hero-title .outline:hover{
+  filter:none!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.38),0 -1px 0 rgba(255,255,255,.24)!important;
+}
+@media(max-width:760px){
+  header.hero h1.hero-title .solid,header.hero h1.hero-title .outline{filter:none!important;}
+}
+</style>
+
 </head>
 
 <body>
