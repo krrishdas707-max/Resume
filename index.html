@@ -119,6 +119,48 @@ html,body{background:#080808}
 .hero-video-overlay{z-index:2!important;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.5) 45%,rgba(0,0,0,.82))!important;}
 .hero-vignette{z-index:3!important;}
 .hero-content{position:relative!important;z-index:5!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;min-height:calc(100svh - 120px)!important;padding-top:18vh!important;padding-bottom:6vh!important;} .hero-bottom{position:relative!important;z-index:6!important;display:grid!important;grid-template-columns:minmax(280px,520px) auto!important;align-items:end!important;gap:40px!important;opacity:1!important;visibility:visible!important;transform:none!important;} .hero-copy,.scroll{opacity:1!important;visibility:visible!important;display:block!important;color:#fff!important;} .hero-copy{font-size:clamp(16px,1.35vw,22px)!important;line-height:1.45!important;text-shadow:0 2px 16px rgba(0,0,0,.9)!important;} .scroll{font-size:12px!important;letter-spacing:.16em!important;text-shadow:0 2px 12px rgba(0,0,0,.9)!important;}
+
+/* ULTRA-FAST MONTAGE: 24 distinct symbol cuts every second. */
+.egypt-montage{opacity:1!important;background:#070b11!important}
+.egypt-montage .rapid-glyph{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:2.5vh;opacity:0;visibility:hidden;
+  color:#d8bd83;background:
+    radial-gradient(circle at 50% 50%,rgba(197,166,107,.22),transparent 38%),
+    repeating-linear-gradient(0deg,transparent 0 35px,rgba(197,166,107,.07) 36px 37px),
+    repeating-linear-gradient(90deg,transparent 0 35px,rgba(197,166,107,.07) 36px 37px),
+    #080d14;
+  animation:rapidEgyptFrame 1s steps(1,end) infinite;
+  animation-delay:calc(var(--frame) * -41.666667ms);
+  will-change:opacity,transform;
+}
+.egypt-montage .rapid-symbol{
+  font-family:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic",serif;
+  font-size:clamp(100px,24vw,290px);line-height:1;
+  text-shadow:0 0 18px rgba(197,166,107,.42),0 0 52px rgba(197,166,107,.2);
+  filter:drop-shadow(0 0 14px rgba(197,166,107,.4));
+  transform:scale(1.04);
+}
+.egypt-montage .rapid-count,.egypt-montage .rapid-label{
+  position:absolute;font:10px "DM Mono",monospace;letter-spacing:.34em;
+  color:rgba(230,211,166,.82);text-transform:uppercase;
+}
+.egypt-montage .rapid-count{top:12%;left:12%}
+.egypt-montage .rapid-label{bottom:12%;right:12%;text-align:right}
+@keyframes rapidEgyptFrame{
+  0%,4.1666%{opacity:1;visibility:visible;transform:scale(1.02) translateX(0)}
+  4.1667%,100%{opacity:0;visibility:hidden;transform:scale(1.12) translateX(1%)}
+}
+.montage-flash{animation:rapidFlash 1s steps(1,end) infinite}
+@keyframes rapidFlash{
+  0%,4.1666%,8.3333%,12.4999%,16.6666%,20.8332%,25%,29.1666%,33.3333%,37.4999%,41.6666%,45.8332%,50%,54.1666%,58.3333%,62.4999%,66.6666%,70.8332%,75%,79.1666%,83.3333%,87.4999%,91.6666%,95.8332%{opacity:0}
+  1%,5.1666%,9.3333%,13.4999%,17.6666%,21.8332%,26%,30.1666%,34.3333%,38.4999%,42.6666%,46.8332%,51%,55.1666%,59.3333%,63.4999%,67.6666%,71.8332%,76%,80.1666%,84.3333%,88.4999%,92.6666%,96.8332%{opacity:.22}
+}
+@media(max-width:760px){
+  .egypt-montage .rapid-symbol{font-size:34vw}
+  .egypt-montage .rapid-count,.egypt-montage .rapid-label{font-size:8px;letter-spacing:.2em}
+}
+
 </style>
 
 <style>
@@ -185,10 +227,33 @@ section{min-height:100svh;display:flex;flex-direction:column;justify-content:cen
 
 <div class="loader" id="gameLoader" aria-label="Loading portfolio">
   <div class="loader-scan"></div>
-  <div class="loader-corner tl"></div>
-  <div class="loader-corner tr"></div>
-  <div class="loader-corner bl"></div>
-  <div class="loader-corner br"></div>
+
+  <div class="egypt-montage" aria-hidden="true">
+<div class="rapid-glyph" style="--frame:0;"><span class="rapid-count">01 / 24</span><span class="rapid-symbol">𓂀</span><span class="rapid-label">THE WATCHER</span></div>
+<div class="rapid-glyph" style="--frame:1;"><span class="rapid-count">02 / 24</span><span class="rapid-symbol">𓆣</span><span class="rapid-label">THE SCARAB</span></div>
+<div class="rapid-glyph" style="--frame:2;"><span class="rapid-count">03 / 24</span><span class="rapid-symbol">𓋹</span><span class="rapid-label">THE ANKH</span></div>
+<div class="rapid-glyph" style="--frame:3;"><span class="rapid-count">04 / 24</span><span class="rapid-symbol">𓆗</span><span class="rapid-label">THE SERPENT</span></div>
+<div class="rapid-glyph" style="--frame:4;"><span class="rapid-count">05 / 24</span><span class="rapid-symbol">𓇳</span><span class="rapid-label">THE SUN DISC</span></div>
+<div class="rapid-glyph" style="--frame:5;"><span class="rapid-count">06 / 24</span><span class="rapid-symbol">𓉐</span><span class="rapid-label">THE TEMPLE</span></div>
+<div class="rapid-glyph" style="--frame:6;"><span class="rapid-count">07 / 24</span><span class="rapid-symbol">𓊹</span><span class="rapid-label">THE DIVINE</span></div>
+<div class="rapid-glyph" style="--frame:7;"><span class="rapid-count">08 / 24</span><span class="rapid-symbol">𓅃</span><span class="rapid-label">THE FALCON</span></div>
+<div class="rapid-glyph" style="--frame:8;"><span class="rapid-count">09 / 24</span><span class="rapid-symbol">𓃭</span><span class="rapid-label">THE LION</span></div>
+<div class="rapid-glyph" style="--frame:9;"><span class="rapid-count">10 / 24</span><span class="rapid-symbol">𓆑</span><span class="rapid-label">THE BREATH</span></div>
+<div class="rapid-glyph" style="--frame:10;"><span class="rapid-count">11 / 24</span><span class="rapid-symbol">𓇋</span><span class="rapid-label">THE REED</span></div>
+<div class="rapid-glyph" style="--frame:11;"><span class="rapid-count">12 / 24</span><span class="rapid-symbol">𓈖</span><span class="rapid-label">THE WATER</span></div>
+<div class="rapid-glyph" style="--frame:12;"><span class="rapid-count">13 / 24</span><span class="rapid-symbol">𓊖</span><span class="rapid-label">THE CITY</span></div>
+<div class="rapid-glyph" style="--frame:13;"><span class="rapid-count">14 / 24</span><span class="rapid-symbol">𓏏</span><span class="rapid-label">THE LOAF</span></div>
+<div class="rapid-glyph" style="--frame:14;"><span class="rapid-count">15 / 24</span><span class="rapid-symbol">𓎛</span><span class="rapid-label">THE THREAD</span></div>
+<div class="rapid-glyph" style="--frame:15;"><span class="rapid-count">16 / 24</span><span class="rapid-symbol">𓃀</span><span class="rapid-label">THE FOOT</span></div>
+<div class="rapid-glyph" style="--frame:16;"><span class="rapid-count">17 / 24</span><span class="rapid-symbol">𓄿</span><span class="rapid-label">THE VULTURE</span></div>
+<div class="rapid-glyph" style="--frame:17;"><span class="rapid-count">18 / 24</span><span class="rapid-symbol">𓅓</span><span class="rapid-label">THE OWL</span></div>
+<div class="rapid-glyph" style="--frame:18;"><span class="rapid-count">19 / 24</span><span class="rapid-symbol">𓊃</span><span class="rapid-label">THE BOLT</span></div>
+<div class="rapid-glyph" style="--frame:19;"><span class="rapid-count">20 / 24</span><span class="rapid-symbol">𓆓</span><span class="rapid-label">THE COBRA</span></div>
+<div class="rapid-glyph" style="--frame:20;"><span class="rapid-count">21 / 24</span><span class="rapid-symbol">𓇼</span><span class="rapid-label">THE STAR</span></div>
+<div class="rapid-glyph" style="--frame:21;"><span class="rapid-count">22 / 24</span><span class="rapid-symbol">𓍯</span><span class="rapid-label">THE MOON</span></div>
+<div class="rapid-glyph" style="--frame:22;"><span class="rapid-count">23 / 24</span><span class="rapid-symbol">𓁹</span><span class="rapid-label">THE EYE</span></div>
+<div class="rapid-glyph" style="--frame:23;"><span class="rapid-count">24 / 24</span><span class="rapid-symbol">𓋾</span><span class="rapid-label">THE PILLAR</span></div>
+</div>
   <div class="loader-core">
     <div class="loader-topline"><span>UTSAV // CREATIVE SYSTEM</span><span id="loaderPct">00%</span></div>
     <div class="loader-logo">UTSAV<span>.</span></div>
@@ -411,7 +476,7 @@ section{min-height:100svh;display:flex;flex-direction:column;justify-content:cen
 
   <div class="contact-row">
     <p>For design work, video advertisements, creative collaborations or film projects — I'm always open to making something worth remembering.</p>
-    <a class="contact-btn" href="https://wa.me/918135055154">MESSAGE ON WHATSAPP ↗</a>
+    <a class="contact-btn" href="https://wa.me/918135055154"><span>MESSAGE ON WHATSAPP ↗</span></a>
   </div>
 </section>
 
@@ -534,6 +599,268 @@ for(const el of document.querySelectorAll('.magnetic')){
 </script>
 
 </body>
+
+<style id="egyptian-moon-knight-theme">
+/* EGYPTIAN NIGHT — Moon Knight-inspired visual skin.
+   Layout, copy, assets, links and existing interactions are preserved. */
+:root{
+  --bg:#080b10;
+  --fg:#eee9dc;
+  --muted:#a9a18f;
+  --line:rgba(201,177,121,.20);
+  --accent:#c5a66b;
+  --card:#10151c;
+  --white:#eee9dc;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html,body{background:#080b10;color:#eee9dc}
+body{
+  background:
+    radial-gradient(ellipse at 50% -15%,rgba(76,91,111,.22),transparent 48%),
+    linear-gradient(180deg,#080b10 0%,#0b1017 48%,#080b10 100%);
+}
+::selection{background:#c5a66b;color:#080b10}
+.noise{opacity:.075}
+body:before{opacity:.045}
+
+/* Quiet gilded framing and engraved-line details */
+nav{
+  background:linear-gradient(180deg,rgba(7,10,15,.78),rgba(7,10,15,0));
+  border-bottom:1px solid rgba(197,166,107,.10);
+}
+nav .brand{letter-spacing:.16em;color:#e8dfcb}
+nav .links{color:#b8b09f;letter-spacing:.18em}
+nav .links a:hover{color:#d8bd86}
+.eyebrow,.section-no,.project-no,.service-no{
+  color:#b69d6b;
+  letter-spacing:.24em;
+}
+.hero{background:#070a0f}
+.hero-video,.hero-poster{
+  filter:brightness(.30) contrast(1.12) saturate(.48) sepia(.12)!important;
+}
+.hero-video-overlay{
+  background:
+    radial-gradient(ellipse at 50% 40%,rgba(34,45,58,.12),rgba(4,7,12,.78) 78%),
+    linear-gradient(180deg,rgba(4,7,12,.58),rgba(4,7,12,.86))!important;
+}
+.hero-vignette{
+  background:radial-gradient(ellipse at center,transparent 12%,rgba(3,6,11,.74) 100%)!important;
+}
+.hero h1{
+  letter-spacing:-.085em;
+  text-shadow:0 0 42px rgba(197,166,107,.09);
+}
+.hero h1 span:first-child{color:#eee9dc}
+.hero h1 span:last-child{
+  -webkit-text-stroke:1.5px rgba(197,166,107,.88);
+  text-shadow:0 0 30px rgba(197,166,107,.12);
+}
+.hero-copy{color:#c5c0b5!important}
+.scroll{color:#b69d6b!important}
+
+/* Sections: midnight stone, parchment highlights, fine gold rules */
+section{border-top-color:rgba(197,166,107,.18)}
+.media-slide{background-color:#0a0f16}
+.section-shade{
+  background:
+    linear-gradient(180deg,rgba(5,9,15,.84),rgba(7,11,17,.67) 44%,rgba(5,8,13,.93))!important;
+}
+.section-media img,.section-media video{
+  filter:brightness(.24) saturate(.48) contrast(1.12) sepia(.10);
+}
+.media-slide.in-view .section-media img{
+  filter:brightness(.31) saturate(.58) contrast(1.12) sepia(.10);
+}
+.section-title{color:#e9e3d5}
+.statement{color:#eee9dc}
+.statement em{
+  color:#c5a66b;
+  text-shadow:0 0 28px rgba(197,166,107,.16);
+}
+.about-copy{color:#b9b5aa}
+.about-copy strong{color:#eee9dc}
+.about-photo{background:#101722;border:1px solid rgba(197,166,107,.24)}
+.about-photo img{filter:saturate(.72) contrast(1.08) sepia(.08)}
+.about-photo:after{color:#b69d6b;letter-spacing:.2em}
+.about-photo-name{color:#e8dfcb}
+
+/* Project tiles resemble dark carved stone and aged metal */
+.project{
+  background:linear-gradient(145deg,#151c26,#090e15);
+  border-color:rgba(197,166,107,.20);
+}
+.project:hover{
+  border-color:rgba(214,185,125,.68);
+  box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 28px rgba(197,166,107,.06);
+}
+.project-bg{opacity:.52}
+.p1{background:radial-gradient(circle at 70% 25%,#9b8965 0 2%,transparent 3%),linear-gradient(125deg,#111923,#30313a 50%,#090d13)}
+.p2{background:linear-gradient(160deg,#202631,#080c12)}
+.p2:after{color:rgba(197,166,107,.075)}
+.p3{background:radial-gradient(circle at 25% 30%,#8a7959,transparent 18%),linear-gradient(135deg,#1b2430,#070b11)}
+.p4{background:linear-gradient(120deg,#292a2b,#0a0f16 60%)}
+.creation-img img{filter:saturate(.76) contrast(1.08) sepia(.08)}
+.project-info{
+  background:linear-gradient(transparent,rgba(3,7,12,.96));
+}
+.project-no,.project-meta{color:#b7aa8d}
+.project-name{color:#f0eadc}
+.project-tag{
+  border-color:rgba(197,166,107,.42);
+  color:#d0b77f;
+  background:rgba(8,12,18,.38);
+}
+.project.empty{
+  background:rgba(12,18,27,.8);
+  border-color:rgba(197,166,107,.24);
+  color:#9f9275;
+}
+.empty-copy{color:#766d5c}
+.more-creations{border-top-color:rgba(197,166,107,.2);color:#b7aa8d}
+
+/* Services and discipline */
+.services{border-top-color:rgba(197,166,107,.25)}
+.service{
+  border-right-color:rgba(197,166,107,.18);
+  background:linear-gradient(145deg,rgba(30,39,51,.36),rgba(8,12,18,.28));
+}
+.service h3{color:#e9e2d3}
+.service p{color:#aaa79e}
+.service-no{color:#b69d6b}
+.boxing{border-color:rgba(197,166,107,.28)}
+.boxing:before{
+  background:linear-gradient(180deg,rgba(4,8,14,.02) 25%,rgba(4,8,14,.9) 100%);
+}
+.boxing img{filter:grayscale(.25) contrast(1.1) sepia(.12)}
+.boxing-caption .label{color:#c2ad7d;letter-spacing:.26em}
+.boxing-caption .name{color:#eee9dc}
+.outside h2{color:#eee9dc}
+.outside h2 span{-webkit-text-stroke:1px #b69d6b!important}
+.outside p{color:#b8b4aa}
+
+/* Contact: warm gold instead of red */
+.contact h2{color:#eee9dc}
+.contact h2 span{-webkit-text-stroke:1px rgba(197,166,107,.85)}
+.contact-row p{color:#b8b4aa}
+.contact-btn{
+  color:#e8dfcb;
+  border-color:rgba(197,166,107,.55);
+  background:rgba(197,166,107,.035);
+  letter-spacing:.14em;
+}
+.contact-btn:before{background:#c5a66b}
+.contact-btn:hover{color:#080b10;border-color:#c5a66b}
+footer{
+  color:#91866f;
+  border-top-color:rgba(197,166,107,.2);
+  letter-spacing:.16em;
+}
+
+/* Loader becomes a moonlit temple-gate reveal */
+.loader{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(91,105,123,.18),transparent 42%),
+    linear-gradient(145deg,#0c121b,#05080d)!important;
+}
+.loader:before{
+  background:
+    radial-gradient(circle at center,rgba(197,166,107,.09),transparent 38%),
+    linear-gradient(135deg,transparent 0 48%,rgba(197,166,107,.045) 48.2% 48.4%,transparent 48.6% 100%);
+}
+.loader-scan{
+  background:repeating-linear-gradient(to bottom,rgba(220,205,170,.025) 0,rgba(220,205,170,.025) 1px,transparent 1px,transparent 5px);
+}
+.loader-topline,.loader-meta{color:#9b927f;letter-spacing:.2em}
+.loader-logo{
+  color:#eee9dc;
+  text-shadow:0 0 42px rgba(197,166,107,.13);
+  letter-spacing:-.09em;
+}
+.loader-logo span{color:#c5a66b}
+.loader-sub{color:#b7aa8d;letter-spacing:.25em}
+.loader-sub b{
+  background:#c5a66b;
+  box-shadow:0 0 18px rgba(197,166,107,.65);
+}
+.loader-bar{background:#252b32}
+.loader-bar i{
+  background:linear-gradient(90deg,#88714a,#e0c58b);
+  box-shadow:0 0 14px rgba(197,166,107,.42);
+}
+.loader-corner{border-color:#8e7954}
+.loader:after{
+  content:"";
+  position:absolute;
+  width:min(54vw,520px);
+  aspect-ratio:1;
+  border:1px solid rgba(197,166,107,.08);
+  border-radius:50%;
+  box-shadow:0 0 0 22px rgba(197,166,107,.018),0 0 0 58px rgba(197,166,107,.012);
+  pointer-events:none;
+}
+.loader.hide .loader-flash{animation:loaderFlash .55s ease-out}
+@keyframes loaderFlash{0%{opacity:.24;background:#d8c18e}100%{opacity:0}}
+
+/* Cursor and motion glow */
+.cursor-ring{border-color:rgba(197,166,107,.72)}
+.cursor{background:#eee9dc}
+.contact-btn:before{z-index:0}
+.contact-btn{isolation:isolate}
+.contact-btn:hover{color:#080b10}
+::before,::after{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){
+  .loader:after{display:none}
+}
+</style>
+
+<style>
+
+/* Keep WhatsApp CTA lettering crisp above its animated white fill. */
+.contact-btn:before{background:#fff!important;z-index:0!important}
+.contact-btn>span{position:relative;z-index:1;display:inline-block}
+.contact-btn:hover,
+.contact-btn:focus-visible,
+.contact-btn:active{color:#000!important;border-color:#fff!important}
+.contact-btn:hover>span,
+.contact-btn:focus-visible>span,
+.contact-btn:active>span{color:#000!important}
+
+</style>
+<style>
+
+/* HERO WORDMARK FIX — keep DAS consistent across browsers and embedded webviews. */
+.hero h1.hero-title,
+.hero h1.hero-title span,
+.hero h1.hero-title .solid,
+.hero h1.hero-title .outline{
+  font-family:Manrope, Arial, Helvetica, sans-serif!important;
+  font-style:normal!important;
+  font-weight:800!important;
+  font-stretch:normal!important;
+  font-variant:normal!important;
+  font-kerning:normal!important;
+  font-synthesis:none!important;
+  text-transform:uppercase!important;
+  letter-spacing:-.065em!important;
+}
+.hero h1.hero-title .outline{
+  display:block!important;
+  line-height:.9!important;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.5px rgba(197,166,107,.88)!important;
+  paint-order:stroke fill;
+  transform-origin:left center;
+  backface-visibility:hidden;
+}
+@media(max-width:760px){
+  .hero h1.hero-title,
+  .hero h1.hero-title span{
+    letter-spacing:-.055em!important;
+  }
+}
+
+</style>
 </html>
 
 <style>
@@ -555,5 +882,95 @@ for(const el of document.querySelectorAll('.magnetic')){
   .scroll{
     justify-self:start!important
   }
+}
+</style>
+
+<style id="absurd-egyptian-montage">
+/* Rapid-cut mythic glyph montage — purely decorative; original loader remains functional. */
+.loader{isolation:isolate}
+.egypt-montage{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  background:#070b11;pointer-events:none;opacity:.88;
+}
+.egypt-cut{
+  position:absolute;inset:-4%;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:2vh;color:#d2b77b;
+  opacity:0;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(177,148,91,.13),transparent 34%),
+    repeating-linear-gradient(0deg,transparent 0 39px,rgba(197,166,107,.045) 40px 41px),
+    repeating-linear-gradient(90deg,transparent 0 39px,rgba(197,166,107,.045) 40px 41px),
+    #080d14;
+  animation:egyptCut 3.2s steps(1,end) infinite;
+}
+.egypt-cut:before,.egypt-cut:after{
+  content:"";position:absolute;inset:8%;border:1px solid rgba(197,166,107,.24);
+  clip-path:polygon(0 0,28% 0,28% 2%,2% 2%,2% 28%,0 28%,0 0,100% 0,100% 28%,98% 28%,98% 2%,72% 2%,72% 0,100% 0,100% 100%,72% 100%,72% 98%,98% 98%,98% 72%,100% 72%,100% 100%,0 100%,0 72%,2% 72%,2% 98%,28% 98%,28% 100%);
+}
+.egypt-cut:after{inset:13%;border-color:rgba(197,166,107,.11);transform:rotate(2deg)}
+.egypt-cut svg{
+  width:min(46vw,420px);height:min(42vh,340px);overflow:visible;
+  filter:drop-shadow(0 0 18px rgba(197,166,107,.25));
+  animation:glyphPulse .8s ease-in-out infinite alternate;
+}
+.cut-index,.cut-caption{
+  position:absolute;font:10px "DM Mono",monospace;letter-spacing:.32em;
+  color:rgba(220,199,153,.72);text-transform:uppercase;
+}
+.cut-index{top:12%;left:12%}
+.cut-caption{bottom:12%;right:12%;text-align:right}
+.cut-scarab svg{transform:rotate(-8deg) scale(1.12)}
+.cut-ankh svg{height:min(45vh,380px)}
+.cut-serpent svg{transform:scale(1.18) rotate(4deg)}
+.cut-sun svg{transform:rotate(18deg)}
+.cut-throne svg{width:min(48vw,460px)}
+.cut-moon svg{transform:rotate(-14deg)}
+.glyph-stack{
+  display:flex;gap:clamp(10px,3vw,36px);align-items:center;
+  font-family:serif;font-size:clamp(50px,12vw,150px);
+  color:#d8bd83;text-shadow:0 0 26px rgba(197,166,107,.3);
+  animation:glyphJolt .42s steps(2,end) infinite;
+}
+.glyph-stack b:nth-child(2){transform:translateY(22px) rotate(12deg)}
+.glyph-stack b:nth-child(3){transform:translateY(-18px) rotate(-9deg)}
+.glyph-stack b:nth-child(4){transform:translateY(14px) scale(1.2)}
+/* Eight hard-cut frames, then repeat. */
+.cut-eye{animation-delay:0s}
+.cut-scarab{animation-delay:.4s}
+.cut-ankh{animation-delay:.8s}
+.cut-serpent{animation-delay:1.2s}
+.cut-sun{animation-delay:1.6s}
+.cut-throne{animation-delay:2s}
+.cut-moon{animation-delay:2.4s}
+.cut-glyph{animation-delay:2.8s}
+@keyframes egyptCut{
+  0%,12.49%{opacity:1;transform:scale(1.04) translateX(-.5%)}
+  12.5%,100%{opacity:0;transform:scale(1.12) translateX(1%)}
+}
+@keyframes glyphPulse{from{filter:drop-shadow(0 0 8px rgba(197,166,107,.12))}to{filter:drop-shadow(0 0 28px rgba(197,166,107,.48))}}
+@keyframes glyphJolt{0%{transform:translateX(-5px) skewX(-3deg)}50%{transform:translateX(5px) skewX(3deg)}100%{transform:translateX(0)}}
+.montage-flash{
+  position:absolute;inset:0;background:#e9d6a7;opacity:0;
+  animation:montageFlash 3.2s steps(1,end) infinite;
+}
+@keyframes montageFlash{
+  0%,11.8%,25%,36.8%,50%,61.8%,75%,86.8%{opacity:0}
+  12%,12.8%,37%,37.8%,62%,62.8%,87%,87.8%{opacity:.18}
+  12.9%,37.9%,62.9%,87.9%,100%{opacity:0}
+}
+/* Keep the title readable above the frenetic symbol sequence. */
+.loader-core{z-index:3}
+.loader-scan{z-index:2}
+.loader:before{z-index:1}
+.loader-corner{z-index:4}
+.loader-flash{z-index:5}
+@media(max-width:760px){
+  .cut-index,.cut-caption{font-size:8px;letter-spacing:.2em}
+  .egypt-cut svg{width:68vw;height:34vh}
+  .glyph-stack{font-size:16vw;gap:2vw}
+}
+@media(prefers-reduced-motion:reduce){
+  .egypt-cut,.montage-flash,.glyph-stack,.egypt-cut svg{animation:none!important}
+  .cut-eye{opacity:.18}
 }
 </style>
