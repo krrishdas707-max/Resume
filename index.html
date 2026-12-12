@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Utsav — graphic designer, filmmaker and visual storyteller.">
 <title>UTSAV DAS — Creative Portfolio</title>
-<link rel="icon" type="image/png" href="moon.png">
+<link rel="icon" type="image/png" href="Distressed Brushstroke U Emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -869,6 +869,65 @@ header.hero h1.hero-title .outline:hover{
 #gameLoader .loader-core{z-index:6!important}
 @media(max-width:700px){#gameLoader .loader-khonshu-art{filter:brightness(.48) contrast(1.1) saturate(.72)!important}#gameLoader .loader-blue-glass{background:linear-gradient(112deg,rgba(4,12,29,.78),rgba(8,24,48,.62) 48%,rgba(3,10,24,.82))}}
 </style>
+
+<style id="intentional-homepage-handoff">
+/* A deliberate cinematic handoff: the loading identity recedes as the homepage settles in. */
+#gameLoader{
+  transition:opacity 1.35s cubic-bezier(.22,.72,.18,1),visibility 1.35s!important;
+  will-change:opacity,filter;
+}
+#gameLoader.is-exiting{opacity:0!important;filter:blur(5px)!important;pointer-events:none!important}
+#gameLoader.is-exiting .loader-khonshu-art{
+  transform:scale(1.055)!important;opacity:.18!important;
+  transition:transform 1.65s cubic-bezier(.16,1,.3,1),opacity 1.25s ease!important;
+}
+#gameLoader.is-exiting .loader-blue-glass{opacity:.28!important;transition:opacity 1.2s ease!important}
+#gameLoader.is-exiting .loader-scan,#gameLoader.is-exiting .egypt-montage{opacity:0!important;transition:opacity .55s ease!important}
+#gameLoader.is-exiting .loader-core{opacity:0!important;transform:translateY(-22px) scale(.985)!important;filter:blur(5px)!important;transition:opacity .62s ease,transform .85s cubic-bezier(.16,1,.3,1),filter .7s ease!important}
+#gameLoader.is-exiting .loader-corner{opacity:0!important;transition:opacity .45s ease!important}
+#gameLoader.is-exiting .loader-flash{animation:none!important;opacity:0!important}
+body.homepage-enter .hero .eyebrow{animation:homeSettle .9s .12s cubic-bezier(.16,1,.3,1) both}
+body.homepage-enter .hero h1{animation:homeSettle 1.15s .2s cubic-bezier(.16,1,.3,1) both}
+body.homepage-enter .hero-bottom{animation:homeSettle 1s .42s cubic-bezier(.16,1,.3,1) both}
+@keyframes homeSettle{from{opacity:0;transform:translateY(24px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){
+  #gameLoader,#gameLoader *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  body.homepage-enter .hero .eyebrow,body.homepage-enter .hero h1,body.homepage-enter .hero-bottom{animation:none!important}
+}
+</style>
+
+
+<style id="gold-hieroglyph-boot-sequence">
+/* Golden hieroglyphs sit visibly above the midnight glass, not behind it. */
+#gameLoader .loader-blue-glass{z-index:1!important}
+#gameLoader .loader-scan{z-index:2!important}
+#gameLoader .egypt-montage{
+  position:absolute!important;inset:0!important;z-index:4!important;
+  opacity:1!important;background:transparent!important;pointer-events:none!important;
+}
+#gameLoader .egypt-montage .rapid-glyph{
+  background:transparent!important;
+  color:#d9b96f!important;
+  text-shadow:0 0 12px rgba(220,181,95,.22),0 0 34px rgba(220,181,95,.12)!important;
+}
+#gameLoader .egypt-montage .rapid-symbol{
+  color:#e2c477!important;
+  -webkit-text-fill-color:#e2c477!important;
+  opacity:1!important;
+  text-shadow:0 0 8px rgba(229,193,112,.48),0 0 22px rgba(208,163,75,.28),0 2px 3px rgba(0,0,0,.55)!important;
+  filter:drop-shadow(0 0 9px rgba(215,174,87,.42))!important;
+}
+#gameLoader .egypt-montage .rapid-count,#gameLoader .egypt-montage .rapid-label{
+  color:rgba(226,199,139,.92)!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.95),0 0 12px rgba(214,174,88,.18)!important;
+}
+#gameLoader .montage-flash{z-index:5!important;pointer-events:none!important}
+@media(max-width:700px){
+  #gameLoader .egypt-montage{opacity:.92!important}
+  #gameLoader .egypt-montage .rapid-symbol{filter:drop-shadow(0 0 7px rgba(215,174,87,.36))!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -1168,7 +1227,12 @@ header.hero h1.hero-title .outline:hover{
     if(p<1){
       requestAnimationFrame(tick)
     }else{
-      setTimeout(()=>loader.classList.add('hide'),320)
+      // Let the final frame breathe, then coordinate the loader exit with the hero entrance.
+      setTimeout(()=>{
+        document.body.classList.add('homepage-enter');
+        loader.classList.add('is-exiting');
+        setTimeout(()=>loader.classList.add('hide'),260);
+      },260);
     }
   }
 
